@@ -24,6 +24,7 @@ The site should make information easy to find, understandable across languages, 
 - **Language access:** use reviewed translations for important guidance. Do not depend on automatic browser translation as the site's localization system.
 - **Privacy-aware:** do not ask visitors to disclose immigration status or other sensitive details unless a clearly justified feature requires it.
 - **Interactive with purpose:** use interactions to help visitors find, understand, and keep track of information, not as decoration or a barrier to reading it.
+- **Possibility without promises:** help visitors explore choices beyond their current job, while recognizing that time, money, language, caregiving, discrimination, and legal or credential barriers are real. Do not frame individual mindset or effort as a substitute for addressing those barriers.
 
 ## Interactive Experience
 
@@ -37,6 +38,18 @@ The site should make information easy to find, understandable across languages, 
 - Provide clear feedback for actions, empty search results, errors, and incomplete translations. Support keyboard and screen-reader interaction.
 - Avoid collecting immigration status or other sensitive personal details for personalization. Any location-based experience should let visitors choose a state or enter only the minimum location needed, with a clear option to skip it.
 
+### Economic Mobility and Possibility
+
+Help visitors explore a next chapter at their own pace, not prescribe a single definition of success. Keep these pathways optional, practical, and useful to someone with limited time, money, English proficiency, or access to a computer.
+
+- Offer a goal-based planner that turns a visitor's chosen direction into small, adjustable next steps. Let people account for available time, budget, location, and responsibilities without requiring sensitive personal details. A first step might take 20 minutes; visitors choose whether to save progress or set a reminder.
+- Connect current and past experience to career growth: identify transferable skills, compare possible roles, and research training, credentials, apprenticeships, and local workforce programs. Clearly distinguish exploration from verified hiring, credential, or licensing requirements.
+- Teach financial foundations in plain language: budgeting and cash flow, banking, credit and debt, emergency savings, taxes, and introductory investing concepts such as risk, diversification, fees, and time horizon. Use reviewed, reputable sources; do not recommend specific investments or promise returns.
+- Provide a small-business exploration path: test a business idea with low-cost research, estimate startup and operating costs, and find trusted help with registration, permits, bookkeeping, taxes, insurance, and financing. Explain that requirements vary by location and situation, and refer immigration or work-authorization questions to qualified legal providers.
+- Make technology feel approachable through digital-skills foundations, guided beginner projects, and links to credible low-cost courses, community-college programs, apprenticeships, and workforce training. Cover practical technology and AI literacy, including privacy, scams, and how to assess course or job claims; do not imply that a short course guarantees employment or high income.
+- Include realistic stories and peer or mentor connections only with consent and clear context. Avoid treating exceptional success stories as typical outcomes.
+- Help visitors replace an automatic free-time loop with a small action they choose, if that is useful to them. Use supportive prompts and reflection rather than shame, streak pressure, or attention-maximizing notifications; acknowledge that exhaustion and limited free time are not personal failures.
+
 ## Proposed Information Architecture
 
 Keep the first release focused and build from the existing site:
@@ -44,7 +57,7 @@ Keep the first release focused and build from the existing site:
 - **Home / Start here:** choose a goal or topic and find a short, approachable first step.
 - **Getting settled:** essential first steps and links to authoritative services.
 - **Education:** explain education pathways, retain the existing state-based resource directory, and help visitors explore a starting roadmap for a career they enter.
-- **Work and money:** employment basics, workplace resources, banking, budgeting, and taxes, with appropriate referrals to official sources.
+- **Work, money, and possibility:** employment basics, workplace resources, career advancement, transferable skills, financial foundations and investing literacy, entrepreneurship, and accessible technology-learning pathways, with appropriate referrals to official and qualified sources.
 - **Health and daily life:** healthcare access, housing, transportation, everyday communication and social customs, and community resources as content is researched and reviewed. Present cultural examples as possibilities, not universal expectations, and respect individual differences and boundaries.
 - **Events and opportunities:** a state-based finder for current community events, services, workshops, and other opportunities relevant to immigrants, refugees, and newcomers.
 - **Scholarships:** retain and improve education funding information.
@@ -115,6 +128,7 @@ The existing landing page lists English, French, Swahili, Spanish, Arabic, Kirun
 
 - Rewrite and reorganize content around common newcomer tasks and clear next steps.
 - Build interactive pathways and checklists from reviewed content, keeping each step understandable when read on its own.
+- Develop and review the economic-mobility pathways with newcomers and qualified community partners. Validate financial, business, workforce, and technology-training resources; make steps realistic for different time and resource constraints and avoid implying that effort alone overcomes systemic barriers.
 - Add source links and review dates; define an owner and update cadence for time-sensitive information.
 - Review sensitive topics with qualified organizations or subject-matter reviewers and provide appropriate official referrals.
 - Publish additional topics only as their sourcing and review process is ready.
@@ -136,6 +150,7 @@ The existing landing page lists English, French, Swahili, Spanish, Arabic, Kirun
 - Check keyboard navigation, screen-reader semantics, color contrast, responsive layouts, and right-to-left rendering.
 - Test routing, language selection and persistence, missing translations, forms, and data-driven resource views.
 - Test guided pathways, resource search and filters, and optional checklist persistence, including clearing saved progress.
+- Review economic-mobility content with relevant subject-matter and community reviewers; verify financial and business referrals, and ensure the experience does not promise financial outcomes or collect unnecessary sensitive information.
 - Test event search and filters, state selection, source attribution, stale and expired listings, correction reports, and privacy-preserving behavior.
 - Check links, page metadata, loading performance, and production deployment behavior.
 - Release a limited set of reviewed content and languages, gather newcomer and community-partner feedback, and prioritize improvements.
@@ -156,6 +171,7 @@ The existing landing page lists English, French, Swahili, Spanish, Arabic, Kirun
 - Visitors can find a relevant first step and navigate to an authoritative resource without needing to understand English.
 - Visitors can find current, source-attributed events and opportunities for a selected state, with clear coverage limits and eligibility details where known.
 - Visitors can complete a guided pathway, find relevant resources with search or filters, and optionally track checklist progress without creating an account.
+- Visitors can choose and begin a practical next step toward a career, financial-literacy, business, or technology-learning goal, with trusted referrals and clear limits on what the site can verify or promise.
 - Core tasks work with keyboard and assistive technology and on small screens.
 - Published guidance has traceable sources, review dates, and an update owner.
 - Feedback identifies confusing or missing steps, and the team can update content and translations without duplicating page implementations.
