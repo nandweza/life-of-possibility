@@ -1,10 +1,11 @@
-import { useEffect, useId, useRef } from "react";
+import { useCallback, useEffect, useId, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useAppState } from "../AppState.jsx";
 import { Icon } from "../components/ui.jsx";
 import { supportedLanguages } from "../i18n/strings.js";
 import { Art } from "./art.jsx";
 import { stopSpeaking, useSpeech } from "./speech.js";
+import { useClips } from "./voice.js";
 
 const tabs = [
   ["/", "path", "star"],
@@ -24,11 +25,18 @@ const SpeakerIcon = ({ playing }) => (
   </svg>
 );
 
+const noClips = [];
+
 // A large speaker button. Once used, later screens read themselves (`auto`).
-export function Listen({ text, lang, auto = false, compact = false }) {
+// clips: [{ key, text }] of human recordings that, when all exist, replace the phone voice.
+export function Listen({ text, lang, auto = false, compact = false, clips = noClips }) {
   const { j, language, autoRead, setAutoRead } = useAppState();
   const code = lang || language;
-  const { speak, speaking, available } = useSpeech(code);
+  const { speak: speakText, speaking, available: hasVoice } = useSpeech(code);
+  const recorded = useClips(code, clips);
+  const available = hasVoice || Boolean(recorded);
+  const urls = recorded?.urls;
+  const speak = useCallback((value) => speakText(value, urls), [speakText, urls]);
   useEffect(() => {
     if (!auto) return undefined;
     if (autoRead && available) speak(text);
@@ -39,6 +47,7 @@ export function Listen({ text, lang, auto = false, compact = false }) {
     return compact ? null : <p className="no-voice">{j.ui.noVoice}</p>;
   }
   return (
+    <>
     <button
       type="button"
       className={`listen${compact ? " listen-compact" : ""}`}
@@ -57,6 +66,10 @@ export function Listen({ text, lang, auto = false, compact = false }) {
       <SpeakerIcon playing={speaking} />
       {!compact && <span>{speaking ? j.ui.stop : j.ui.listen}</span>}
     </button>
+    {!compact && recorded && (
+      <p className="voice-credit">{j.rec.voiceBy}: {recorded.own ? j.rec.yourVoice : recorded.credits.join(", ") || j.rec.community}</p>
+    )}
+    </>
   );
 }
 
@@ -135,6 +148,7 @@ export default function Shell({ title, children, focusKey = "" }) {
         {j.ui.draft && <p>{j.ui.draft}</p>}
         <p>{j.ui.notGov}</p>
         <p className="jr-footer-links">
+          <Link to="/record">{j.rec.title}</Link>
           <Link to="/library">{j.ui.more}</Link>
           <Link to="/about">{j.ui.about}</Link>
           <Link to="/contact">{j.ui.contact}</Link>

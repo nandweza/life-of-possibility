@@ -108,7 +108,21 @@ for (const [code, words] of Object.entries(journeyLanguages)) {
     const own = words.dialogues[d.id];
     if (own?.length !== d.lines.length + 1 || d.lines.some((line, i) => own[i + 1]?.length !== line[1].length + 1)) errors.push(`${code}: dialogue "${d.id}" does not match`);
   }
+  for (const key of Object.keys(journeyLanguages.en.rec)) if (!words.rec?.[key]) errors.push(`${code}: missing rec.${key}`);
   if (words.cards.length !== cards.length) errors.push(`${code}: needs ${cards.length} cards`);
+}
+
+// Published voice recordings: the file must exist; stale text is skipped by the app.
+const voiceIndex = JSON.parse(readFileSync(new URL("../public/voice/index.json", import.meta.url), "utf8"));
+const { existsSync } = await import("node:fs");
+for (const [lang, clips] of Object.entries(voiceIndex)) {
+  for (const [key, clip] of Object.entries(clips)) {
+    if (!existsSync(new URL(`../public/voice/${clip.file}`, import.meta.url))) errors.push(`voice ${lang}/${key}: file missing`);
+    const [, stop, i] = key.match(/^([a-z]+)-(\d+)$/) || [];
+    const card = key.match(/^card-(\d+)$/);
+    const now = card ? journeyLanguages[lang]?.cards[card[1]] : journeyLanguages[lang]?.stops[stop]?.[i];
+    if (now !== clip.text) warnings.push(`voice ${lang}/${key}: text changed since recording; it will not play until re-recorded`);
+  }
 }
 
 const unchecked = resources.filter((r) => !r.checked).length;

@@ -2,6 +2,7 @@
   "name": "how-to-america",
   "private": true,
   "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=20.19.0"
@@ -9,6 +10,7 @@
   "scripts": {
     "dev": "vite",
     "validate": "node scripts/validate-content.mjs",
+    "import-voice": "node scripts/import-voice.mjs",
     "build": "node scripts/validate-content.mjs && vite build && node scripts/write-legacy-redirects.mjs",
     "preview": "vite preview"
   },

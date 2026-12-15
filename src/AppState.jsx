@@ -3,6 +3,7 @@ import { journeyLanguages } from "./journey/lang/index.js";
 import { stopIds } from "./journey/stops.js";
 import { characters } from "./journey/art.jsx";
 import { strings, supportedLanguages } from "./i18n/strings.js";
+import { deleteAllVoice } from "./journey/voice.js";
 import { readStored, removeStored, writeStored } from "./lib/storage.js";
 
 const LANGUAGE_KEY = "how-to-america-language";
@@ -88,6 +89,7 @@ export function AppStateProvider({ children }) {
         setProgress({});
         setSaveEnabled(false);
         [SAVE_KEY, PROGRESS_KEY, JOURNEY_KEY].forEach(removeStored);
+        deleteAllVoice();
       },
       autoRead,
       setAutoRead,

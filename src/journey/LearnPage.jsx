@@ -39,6 +39,7 @@ function Lesson({ stop }) {
   const question = words[5];
   const answers = words.slice(6, 9);
   const right = answer === stop.answer;
+  const clip = (index) => ({ key: `${stop.id}-${index}`, text: words[index] });
   const { who, done } = journey;
 
   return (
@@ -55,7 +56,7 @@ function Lesson({ stop }) {
           <>
             <Scene who={who} pic={stop.pics[screen]} index={screen} mood={["sad", "stranger"].includes(stop.pics[screen]) ? "worried" : "happy"} />
             <p className="sentence">{words[screen + 1]}</p>
-            <Listen auto text={words[screen + 1]} />
+            <Listen auto text={words[screen + 1]} clips={[clip(screen + 1)]} />
             <EnglishHelp text={english[screen + 1]} />
             {screen === 3 && <p className="small-note">{j.ui.officialCheck}</p>}
           </>
@@ -64,7 +65,7 @@ function Lesson({ stop }) {
         {screen === 4 && (
           <>
             <div className="ask-row"><Person who={who} /><p className="sentence">{question}</p></div>
-            <Listen auto text={`${question} ${answers.join(". ")}`} />
+            <Listen auto text={`${question} ${answers.join(". ")}`} clips={[5, 6, 7, 8].map(clip)} />
             <EnglishHelp text={`${english[5]} (${english.slice(6, 9).join(" / ")})`} />
             <div className="tiles tiles-3">
               {answers.map((text, i) => (
@@ -81,7 +82,7 @@ function Lesson({ stop }) {
         {screen === 5 && (
           <>
             <div className="ask-row"><Person who={who} /><p className="sentence"><small>{j.ui.doNow}</small>{words[9]}</p></div>
-            <Listen auto text={`${j.ui.doNow}. ${words[9]}`} />
+            <Listen auto text={`${j.ui.doNow}. ${words[9]}`} clips={[clip(9)]} />
             <EnglishHelp text={english[9]} />
             <div className="do-list">
               {stop.call && <CallButton number={stop.call} />}

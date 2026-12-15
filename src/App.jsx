@@ -5,6 +5,8 @@ import LearnPage from "./journey/LearnPage.jsx";
 import { HelpPage, TalkPage, TownPage } from "./journey/OtherPages.jsx";
 import PathPage from "./journey/PathPage.jsx";
 
+const RecordPage = lazy(() => import("./journey/RecordPage.jsx"));
+
 // The longer English reference pages load only when someone opens them.
 const AboutPage = lazy(() => import("./AboutPage.jsx"));
 const ContactPage = lazy(() => import("./ContactPage.jsx"));
@@ -29,6 +31,7 @@ export default function App() {
             <Route path="/town" element={<TownPage />} />
             <Route path="/talk" element={<TalkPage />} />
             <Route path="/help" element={<HelpPage />} />
+            <Route path="/record" element={<RecordPage />} />
             <Route path="/library" element={<HomePage />} />
             <Route path="/start" element={<Navigate to="/" replace />} />
             <Route path="/guides/:guideId" element={<GuidePage />} />

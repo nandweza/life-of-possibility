@@ -1,4 +1,4 @@
-import { mkdir, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 
 const root = process.cwd();
@@ -39,9 +39,12 @@ await Promise.all(
 // Offline list: every script and stylesheet, so lessons open without internet.
 const assets = (await readdir(resolve(root, "dist", "assets"))).filter((name) => /\.(js|css)$/.test(name)).sort();
 const { createHash } = await import("node:crypto");
-const version = createHash("sha1").update(assets.join()).digest("hex").slice(0, 10);
+// Published voice recordings, so lessons are heard without internet too.
+const voiceIndex = JSON.parse(await readFile(resolve(root, "dist", "voice", "index.json"), "utf8").catch(() => "{}"));
+const voiceFiles = Object.values(voiceIndex).flatMap((clips) => Object.values(clips).map((clip) => `voice/${clip.file}`)).sort();
+const version = createHash("sha1").update([...assets, ...voiceFiles, JSON.stringify(voiceIndex)].join()).digest("hex").slice(0, 10);
 await writeFile(resolve(root, "dist", "sw.js"), `const CACHE = "how-to-america-${version}";
-const FILES = ${JSON.stringify(["./", "manifest.webmanifest", "icon.svg", ...assets.map((name) => `assets/${name}`)])};
+const FILES = ${JSON.stringify(["./", "manifest.webmanifest", "icon.svg", "voice/index.json", ...voiceFiles, ...assets.map((name) => `assets/${name}`)])};
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys()
   .then((keys) => Promise.all(keys.filter((k) => k.startsWith("how-to-america-") && k !== CACHE).map((k) => caches.delete(k))))

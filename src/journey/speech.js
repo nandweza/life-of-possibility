@@ -10,8 +10,16 @@ function findVoice(lang) {
   return matches.find((v) => v.localService) || matches[0];
 }
 
+let audio = null;
+let finishAudio = null;
+
 export function stopSpeaking() {
   synth?.cancel();
+  if (audio) {
+    audio.pause();
+    audio = null;
+    finishAudio?.();
+  }
 }
 
 export function useSpeech(lang) {
@@ -28,7 +36,29 @@ export function useSpeech(lang) {
     };
   }, []);
 
-  const speak = useCallback((text) => {
+  // urls: human recordings to play one after another, instead of the phone voice.
+  const speak = useCallback((text, urls) => {
+    if (urls?.length) {
+      stopSpeaking();
+      let index = 0;
+      const done = () => {
+        audio = null;
+        finishAudio = null;
+        setSpeaking(false);
+      };
+      const next = () => {
+        if (index >= urls.length) return done();
+        audio = new Audio(urls[index]);
+        index += 1;
+        audio.onended = next;
+        audio.onerror = done;
+        return audio.play().catch(done);
+      };
+      finishAudio = done;
+      setSpeaking(true);
+      next();
+      return true;
+    }
     const voice = findVoice(lang);
     if (!synth || !voice) return false;
     synth.cancel();

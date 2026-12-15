@@ -43,6 +43,8 @@ A caseworker or friend can build a path and send the link: `#/?path=ssn,home,wor
 
 Why it is designed this way: [docs/RESEARCH.md](docs/RESEARCH.md).
 
+Community members can record the lessons in their own voice at `#/record`; see [docs/VOICE.md](docs/VOICE.md).
+
 ## Project structure
 
 - `src/content/guides.js` — guided pathways (steps, “Before you begin” details, sources, review status). Editors change content here, not in components.
@@ -64,3 +66,7 @@ Before the first workflow deployment, open the repository's **Settings > Pages**
 ## Current language support
 
 English is fully supported. Spanish covers menus and buttons only; the translation is not yet reviewed and guide content falls back to English, which the site labels clearly. The other candidate languages are listed as “planned” on the Language support page until reviewed translations exist.
+
+## License
+
+Code: [MIT](LICENSE). Lesson text, translations, illustrations, guides, and voice recordings: [CC BY 4.0](LICENSE-CONTENT.md). The photographs in `assets/` are not covered.

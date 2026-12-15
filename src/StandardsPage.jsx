@@ -36,6 +36,7 @@ export function StandardsPage() {
             <li>Turning off “Save my progress” or clearing your browser data removes saved progress.</li>
             <li>Answers you type into the career explorer stay on the page and are not saved.</li>
             <li>The contact page opens your own email app. This website does not collect or store messages.</li>
+            <li>“Record your voice” keeps recordings in your browser until you choose to send them. Deleting them, or “Erase everything”, removes them from this device.</li>
             <li>“Send my path” makes a link listing the topics you chose. Anyone with the link can see them. “Listen” uses the voices on your device. Outside links take you to other sites with their own privacy policies.</li>
           </ul>
         </section>
