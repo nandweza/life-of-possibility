@@ -69,7 +69,7 @@ function ExternalLink({ href, children }) {
 export default function LivingWellPage(props) {
   return (
     <GuideLayout {...props}>
-      <main className="content-main">
+      <div className="content-main">
         <section className="guide-intro" aria-labelledby="living-title">
           <p className="eyebrow">EVERYDAY LIFE</p>
           <h1 id="living-title">Living well</h1>
@@ -297,7 +297,7 @@ export default function LivingWellPage(props) {
             </Link>
           </div>
         </section>
-      </main>
+      </div>
     </GuideLayout>
   );
 }

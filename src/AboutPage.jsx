@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import studentReading from "../assets/lady-studying.jpg";
+import studentReading from "../assets/lady-studying-small.jpg";
 import GuideLayout from "./GuideLayout.jsx";
 
 const values = [
@@ -20,7 +20,7 @@ const values = [
 export default function AboutPage(props) {
   return (
     <GuideLayout {...props}>
-      <main className="content-main">
+      <div className="content-main">
         <section className="content-hero about-hero" aria-labelledby="about-title">
           <div>
             <p className="eyebrow">ABOUT HOW TO AMERICA</p>
@@ -75,7 +75,7 @@ export default function AboutPage(props) {
             Explore your next steps <span aria-hidden="true">&#8594;</span>
           </Link>
         </section>
-      </main>
+      </div>
     </GuideLayout>
   );
 }

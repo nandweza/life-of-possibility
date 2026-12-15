@@ -1,0 +1,1 @@
+{ "name": "How to America", "short_name": "How to America", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f7f7f3", "theme_color": "#145a4b", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

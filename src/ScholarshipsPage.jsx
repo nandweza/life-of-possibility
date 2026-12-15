@@ -44,7 +44,7 @@ const scholarshipResources = [
 export default function ScholarshipsPage(props) {
   return (
     <GuideLayout {...props}>
-      <main className="content-main">
+      <div className="content-main">
         <section className="guide-intro" aria-labelledby="scholarships-title">
           <p className="eyebrow">FUNDING YOUR EDUCATION</p>
           <h1 id="scholarships-title">Scholarships and financial support</h1>
@@ -142,7 +142,7 @@ export default function ScholarshipsPage(props) {
             </Link>
           </div>
         </section>
-      </main>
+      </div>
     </GuideLayout>
   );
 }

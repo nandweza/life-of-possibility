@@ -1,203 +1,208 @@
-import { useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { useAppState } from "./AppState.jsx";
 import GuideLayout from "./GuideLayout.jsx";
+import { Icon, plainText } from "./components/ui.jsx";
+import { glossary } from "./content/glossary.js";
+import { guides } from "./content/guides.js";
+import { resources } from "./content/resources.js";
 
-const pathways = {
-  education: {
-    title: "Explore education",
-    description: "Find a place to learn, continue school, or earn a credential.",
-    steps: [
-      {
-        text: "Explore education options and adult learning.",
-        route: "/education",
-        label: "View education resources",
-      },
-      {
-        text: "Look for schools and learning resources in your state.",
-        route: "/education",
-        label: "Browse state resources",
-      },
-      {
-        text: "Check funding opportunities for your next step.",
-        route: "/scholarships",
-        label: "Explore scholarships",
-      },
-    ],
+// Extra topics without a full guide yet: they open the filtered resource library.
+const extraTopics = [
+  {
+    id: "community",
+    icon: "people",
+    title: "Community and local help",
+    summary: "Food, utilities, legal help, and local organizations near you.",
+    to: "/resources?topic=community",
   },
-  work: {
-    title: "Build everyday stability",
-    description: "Explore practical topics that support day-to-day life.",
-    steps: [
-      {
-        text: "Choose one daily-life topic you want to work on first.",
-      },
-      {
-        text: "Review the current living-well information and its resources.",
-        route: "/living-well",
-        label: "Explore living-well resources",
-      },
-      {
-        text: "Save questions you want to ask a local organization or service.",
-      },
-    ],
+  {
+    id: "business",
+    icon: "store",
+    title: "Starting a business",
+    summary: "Free mentoring and official information for planning a small business.",
+    to: "/resources?topic=business",
   },
-  funding: {
-    title: "Look for education funding",
-    description: "Take a first look at scholarships and education support.",
-    steps: [
-      {
-        text: "Decide what education or training goal you are exploring.",
-      },
-      {
-        text: "Review scholarship information and eligibility details.",
-        route: "/scholarships",
-        label: "View scholarship resources",
-      },
-      {
-        text: "Confirm deadlines and requirements with the organization offering aid.",
-      },
-    ],
-  },
-};
+];
 
-const progressStorageKey = "how-to-america-pathway-progress";
-
-function readProgress() {
-  try {
-    return JSON.parse(window.localStorage.getItem(progressStorageKey) || "{}");
-  } catch {
-    return {};
-  }
+function normalize(text) {
+  return text.toLocaleLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
 
-export default function HomePage({
-  languages,
-  selectedLanguage,
-  onLanguageSelect,
-}) {
-  const [activePathway, setActivePathway] = useState("education");
-  const [progress, setProgress] = useState(readProgress);
-  const pathway = pathways[activePathway];
-  const checkedSteps = progress[activePathway] || [];
-  const completedCount = checkedSteps.filter(Boolean).length;
+function useSearch(query) {
+  return useMemo(() => {
+    const q = normalize(query.trim());
+    if (q.length < 2) return null;
+    const match = (...fields) => fields.some((field) => field && normalize(field).includes(q));
+    return [
+      ...guides
+        .filter((g) =>
+          match(g.title, g.summary, ...g.steps.flatMap((s) => [s.title, plainText(s.body)])),
+        )
+        .map((g) => ({ kind: "guide", key: `g-${g.id}`, title: g.title, text: g.summary, to: `/guides/${g.id}` })),
+      ...glossary
+        .filter((e) => match(e.term, e.definition))
+        .map((e) => ({ kind: "term", key: `t-${e.id}`, title: e.term, text: e.definition, to: `/glossary#${e.id}` })),
+      ...resources
+        .filter((r) => match(r.title, r.provider, r.description))
+        .slice(0, 8)
+        .map((r) => ({ kind: "resource", key: `r-${r.href}`, title: r.title, text: `${r.provider} · ${r.coverage}`, href: r.href })),
+    ];
+  }, [query]);
+}
 
-  function updateStep(index, checked) {
-    const nextProgress = {
-      ...progress,
-      [activePathway]: pathway.steps.map((_, stepIndex) =>
-        stepIndex === index ? checked : Boolean(checkedSteps[stepIndex]),
-      ),
-    };
+export default function HomePage() {
+  const { t, progress, contentLangProps } = useAppState();
+  const [query, setQuery] = useState("");
+  const results = useSearch(query);
+  const searchId = useId();
 
-    setProgress(nextProgress);
-    try {
-      window.localStorage.setItem(
-        progressStorageKey,
-        JSON.stringify(nextProgress),
-      );
-    } catch {
-      return;
-    }
-  }
+  const inProgress = guides
+    .map((guide) => {
+      const done = progress[guide.id] || [];
+      const next = guide.steps.find((step) => !done.includes(step.id));
+      return { guide, doneCount: guide.steps.filter((s) => done.includes(s.id)).length, next };
+    })
+    .filter(({ doneCount }) => doneCount > 0);
 
-  function clearProgress() {
-    const nextProgress = { ...progress, [activePathway]: [] };
-    setProgress(nextProgress);
-    try {
-      window.localStorage.setItem(
-        progressStorageKey,
-        JSON.stringify(nextProgress),
-      );
-    } catch {
-      return;
-    }
-  }
+  const kindLabel = { guide: t.resultGuide, term: t.resultTerm, resource: t.resultResource };
 
   return (
-    <GuideLayout
-      languages={languages}
-      selectedLanguage={selectedLanguage}
-      onLanguageSelect={onLanguageSelect}
-    >
-      <main className="guide-main">
-        <section className="guide-intro" aria-labelledby="guide-title">
-          <p className="eyebrow">START HERE</p>
-          <h1 id="guide-title">What would you like to work on?</h1>
-          <p>
-            Choose a topic to see a few manageable next steps. You can change
-            your choice at any time.
-          </p>
+    <GuideLayout title={t.nav.library} translated>
+      <div className="home-main">
+        <section className="home-hero" aria-labelledby="home-title">
+          <p className="eyebrow">{t.homeEyebrow}</p>
+          <h1 id="home-title">{t.homeTitle}</h1>
+          <p className="home-intro">{t.homeIntro}</p>
+
+          <div className="home-search" role="search">
+            <label htmlFor={searchId}>{t.findTopic}</label>
+            <div className="home-search-field">
+              <Icon name="search" />
+              <input
+                id={searchId}
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={t.findTopicPlaceholder}
+                autoComplete="off"
+              />
+            </div>
+            <p className="visually-hidden" aria-live="polite">
+              {results ? (results.length ? t.searchResults(results.length) : t.searchNone) : ""}
+            </p>
+            {results && (
+              <div className="search-results">
+                {results.length === 0 ? (
+                  <p className="search-empty">{t.searchNone}</p>
+                ) : (
+                  <ul {...contentLangProps}>
+                    {results.map((result) => (
+                      <li key={result.key}>
+                        <span className={`search-kind search-kind-${result.kind}`}>
+                          {kindLabel[result.kind]}
+                        </span>
+                        {result.to ? (
+                          <Link to={result.to}>{result.title}</Link>
+                        ) : (
+                          <a href={result.href} target="_blank" rel="noreferrer">
+                            {result.title}
+                            <span className="visually-hidden"> {t.opensNewTab}</span>
+                          </a>
+                        )}
+                        <p>{result.text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </div>
         </section>
 
-        <section className="pathway-section" aria-label="Choose a topic">
-          <div className="pathway-choices">
-            {Object.entries(pathways).map(([key, item], index) => (
-              <button
-                className={`pathway-choice${activePathway === key ? " is-active" : ""}`}
-                type="button"
-                aria-pressed={activePathway === key}
-                key={key}
-                onClick={() => setActivePathway(key)}
-              >
-                <span className="pathway-number">0{index + 1}</span>
-                <span className="pathway-choice-title">{item.title}</span>
-                <span className="pathway-choice-description">
-                  {item.description}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          <div className="pathway-detail" aria-live="polite">
-            <div className="pathway-detail-header">
-              <div>
-                <p className="eyebrow">YOUR NEXT STEPS</p>
-                <h2>{pathway.title}</h2>
-                <p>{pathway.description}</p>
-              </div>
-              <p className="progress-count" aria-live="polite">
-                {completedCount} of {pathway.steps.length} complete
-              </p>
-            </div>
-
-            <ol className="step-list">
-              {pathway.steps.map((step, index) => (
-                <li className="guide-step" key={`${activePathway}-${index}`}>
-                  <label className="step-check">
-                    <input
-                      type="checkbox"
-                      checked={Boolean(checkedSteps[index])}
-                      onChange={(event) => updateStep(index, event.target.checked)}
-                    />
-                    <span>{step.text}</span>
-                  </label>
-                  {step.route && (
-                    <Link to={step.route} className="step-resource-link">
-                      {step.label}
-                      <span aria-hidden="true">&#8599;</span>
-                    </Link>
-                  )}
-                  {step.href && (
-                    <a href={step.href} className="step-resource-link">
-                      {step.label}
-                      <span aria-hidden="true">&#8599;</span>
-                    </a>
-                  )}
+        {inProgress.length > 0 && (
+          <section className="continue-section" aria-labelledby="continue-title">
+            <h2 id="continue-title">{t.continueTitle}</h2>
+            <ul className="continue-list">
+              {inProgress.map(({ guide, doneCount, next }) => (
+                <li key={guide.id}>
+                  <Link to={`/guides/${guide.id}`} className="continue-card">
+                    <Icon name={guide.icon} size={22} />
+                    <span className="continue-text">
+                      <strong {...contentLangProps}>{guide.shortTitle}</strong>
+                      <span>
+                        {next ? (
+                          <>
+                            {t.continueStep}: <span {...contentLangProps}>{next.title}</span>
+                          </>
+                        ) : (
+                          t.allDone
+                        )}
+                      </span>
+                    </span>
+                    <span className="continue-count">
+                      {t.progressShort(doneCount, guide.steps.length)}
+                    </span>
+                  </Link>
                 </li>
               ))}
-            </ol>
+            </ul>
+          </section>
+        )}
 
-            <div className="pathway-footer">
-              <p>Progress is saved only in this browser. No account is needed.</p>
-              <button type="button" className="clear-progress" onClick={clearProgress}>
-                Clear this checklist
-              </button>
-            </div>
-          </div>
+        <section aria-labelledby="topics-title" className="topics-section">
+          <h2 id="topics-title" className="section-title">{t.chooseTopic}</h2>
+          <ul className="topic-grid">
+            {guides.map((guide, index) => {
+              const done = (progress[guide.id] || []).length;
+              const total = guide.steps.length;
+              return (
+                <li key={guide.id} style={{ "--delay": `${index * 50}ms` }}>
+                  <Link to={`/guides/${guide.id}`} className={`topic-card topic-${guide.id}`}>
+                    <span className="topic-icon"><Icon name={guide.icon} size={26} /></span>
+                    <span className="topic-title" {...contentLangProps}>{guide.shortTitle}</span>
+                    <span className="topic-summary" {...contentLangProps}>{guide.summary}</span>
+                    <span className="topic-meta">
+                      {done > 0 ? t.progressShort(done, total) : t.stepsCount(total)}
+                      <Icon name="arrow" size={18} className="topic-arrow" />
+                    </span>
+                    {done > 0 && (
+                      <span className="topic-progress" aria-hidden="true">
+                        <span style={{ width: `${(done / total) * 100}%` }} />
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+            {extraTopics.map((topic, index) => (
+              <li key={topic.id} style={{ "--delay": `${(guides.length + index) * 50}ms` }}>
+                <Link to={topic.to} className={`topic-card topic-${topic.id}`}>
+                  <span className="topic-icon"><Icon name={topic.icon} size={26} /></span>
+                  <span className="topic-title" {...contentLangProps}>{topic.title}</span>
+                  <span className="topic-summary" {...contentLangProps}>{topic.summary}</span>
+                  <span className="topic-meta">
+                    {t.browseResources}
+                    <Icon name="arrow" size={18} className="topic-arrow" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
-      </main>
-
+        <section className="how-it-works" aria-labelledby="how-title">
+          <h2 id="how-title" className="section-title">{t.howItWorksTitle}</h2>
+          <ol>
+            {t.howItWorks.map(([title, text]) => (
+              <li key={title}>
+                <strong>{title}</strong>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
     </GuideLayout>
   );
 }

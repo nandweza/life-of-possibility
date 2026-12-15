@@ -217,11 +217,7 @@ function buildCareerSteps(plan) {
   ];
 }
 
-export default function EducationPage({
-  languages,
-  selectedLanguage,
-  onLanguageSelect,
-}) {
+export default function EducationPage({ title }) {
   const [careerInput, setCareerInput] = useState("");
   const [careerPlan, setCareerPlan] = useState(null);
   const [careerState, setCareerState] = useState("");
@@ -279,12 +275,8 @@ export default function EducationPage({
   }
 
   return (
-    <GuideLayout
-      languages={languages}
-      selectedLanguage={selectedLanguage}
-      onLanguageSelect={onLanguageSelect}
-    >
-      <main className="education-main">
+    <GuideLayout title={title}>
+      <div className="education-main">
         <section className="guide-intro" aria-labelledby="education-title">
           <p className="eyebrow">LEARNING AND TRAINING</p>
           <h1 id="education-title">Explore education resources</h1>
@@ -570,7 +562,7 @@ export default function EducationPage({
           </p>
         </section>
 
-      </main>
+      </div>
 
     </GuideLayout>
   );

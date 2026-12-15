@@ -1,5 +1,8 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import GuideLayout from "./GuideLayout.jsx";
+import { getGuide } from "./content/guides.js";
+
+const email = "contact@alifeofpossibility.org";
 
 const topics = [
   {
@@ -23,9 +26,13 @@ const topics = [
 ];
 
 export default function ContactPage(props) {
+  const [params] = useSearchParams();
+  const guide = getGuide(params.get("guide") || "");
+  const subject = guide ? `Problem report: ${guide.title}` : "Question for How to America";
+
   return (
     <GuideLayout {...props}>
-      <main className="content-main">
+      <div className="content-main">
         <section className="guide-intro" aria-labelledby="contact-title">
           <p className="eyebrow">WE’RE HERE TO HELP</p>
           <h1 id="contact-title">Get in touch</h1>
@@ -38,8 +45,9 @@ export default function ContactPage(props) {
         <section className="contact-panel" aria-label="Contact information">
           <div>
             <h2>Email</h2>
-            <a href="mailto:contact@alifeofpossibility.org">
-              contact@alifeofpossibility.org
+            <p className="contact-email">{email}</p>
+            <a href={`mailto:${email}?subject=${encodeURIComponent(subject)}`}>
+              Open in your email app
             </a>
           </div>
           <div>
@@ -49,6 +57,26 @@ export default function ContactPage(props) {
           <p className="contact-note">
             Email opens in your email application. This website does not store
             or submit contact messages.
+          </p>
+        </section>
+
+        <section className="content-section report-section" aria-labelledby="report-title">
+          <p className="eyebrow">CORRECTIONS</p>
+          <h2 id="report-title">
+            {guide ? `Report a problem with “${guide.title}”` : "Report a problem"}
+          </h2>
+          <p className="content-copy">
+            Found a broken link, something out of date, or something hard to
+            understand or use? Email us and include:
+          </p>
+          <ul className="content-copy">
+            <li>The page{guide ? ` (“${guide.title}”)` : ""} and the step or link</li>
+            <li>What is wrong, and what you expected</li>
+            <li>Your state, only if the problem is about a local rule</li>
+          </ul>
+          <p className="content-caution">
+            Please do not include immigration status, Social Security numbers,
+            medical details, or copies of documents.
           </p>
         </section>
 
@@ -67,7 +95,7 @@ export default function ContactPage(props) {
             ))}
           </div>
         </section>
-      </main>
+      </div>
     </GuideLayout>
   );
 }

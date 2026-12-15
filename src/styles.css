@@ -1,7 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
-
 :root {
-  font-family: "DM Sans", sans-serif;
+  font-family: "DM Sans", system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   color: #1f2927;
   background: #f7f7f3;
   font-synthesis: none;
@@ -67,7 +65,7 @@ a:focus-visible {
   align-items: baseline;
   gap: 7px;
   color: var(--green-dark);
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 18px;
   font-weight: 800;
   text-decoration: none;
@@ -118,7 +116,7 @@ figure {
 h1 {
   max-width: 590px;
   margin-bottom: 17px;
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: clamp(38px, 4vw, 56px);
   font-weight: 600;
   line-height: 1.08;
@@ -151,7 +149,7 @@ h1 span {
 
 .picker-heading h2 {
   margin-bottom: 4px;
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 19px;
   font-weight: 700;
 }
@@ -283,7 +281,7 @@ h1 span {
   gap: 12px;
   background: var(--white);
   color: var(--ink);
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 14px;
   font-weight: 700;
 }
@@ -304,7 +302,7 @@ h1 span {
 
 .site-footer span:first-child {
   color: var(--green-dark);
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 10px;
   font-weight: 800;
 }
@@ -424,13 +422,13 @@ h1 span {
 .pathway-number {
   grid-row: span 2;
   color: #c55e43;
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 12px;
   font-weight: 800;
 }
 
 .pathway-choice-title {
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 14px;
   font-weight: 700;
 }
@@ -464,7 +462,7 @@ h1 span {
 
 .pathway-detail-header h2 {
   margin-bottom: 6px;
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 22px;
 }
 
@@ -585,7 +583,7 @@ h1 span {
 
 .career-roadmap-heading h2 {
   margin-bottom: 6px;
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 22px;
 }
 
@@ -693,7 +691,7 @@ h1 span {
 
 .career-roadmap-results > h3 {
   margin-bottom: 8px;
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 18px;
 }
 
@@ -768,7 +766,7 @@ h1 span {
 }
 
 .career-step-title {
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 14px;
   font-weight: 700;
 }
@@ -825,7 +823,7 @@ h1 span {
 
 .directory-heading h2 {
   margin-bottom: 4px;
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 20px;
 }
 
@@ -907,7 +905,7 @@ h1 span {
 
 .resource-result h3 {
   margin: 12px 0 6px;
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
 }
 
@@ -950,7 +948,7 @@ h1 span {
 
 .empty-results h3 {
   margin-bottom: 7px;
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 17px;
 }
 
@@ -1013,7 +1011,7 @@ h1 span {
 
 .content-section h2 {
   margin-bottom: 14px;
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: clamp(23px, 3vw, 30px);
 }
 
@@ -1043,7 +1041,7 @@ h1 span {
 
 .content-card h3 {
   margin: 0 0 8px;
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
 }
 
@@ -1133,7 +1131,7 @@ h1 span {
 
 .contact-panel h2 {
   margin-bottom: 7px;
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
 }
 
@@ -1162,7 +1160,7 @@ h1 span {
 }
 
 .scholarship-steps strong {
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 14px;
 }
 
