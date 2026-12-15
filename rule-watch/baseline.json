@@ -1,0 +1,198 @@
+{
+  "https://988lifeline.org/": {
+    "sha256": "7664ae5c3500866a4e88b055d3e0ab7d5a5b5789ce5ba6a0dbfa21ce9c88246d",
+    "finalUrl": "https://988lifeline.org/",
+    "kind": "html",
+    "file": "988lifeline-org-cc788cfa.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://consumer.ftc.gov/scams": {
+    "sha256": "86194ab314702fc50671a20dc3ed0890038f44061975452801aaf122ba37fe82",
+    "finalUrl": "https://consumer.ftc.gov/scams",
+    "kind": "html",
+    "file": "consumer-ftc-gov-scams-8665b298.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://findahealthcenter.hrsa.gov/": {
+    "sha256": "348d57f8045888f46fd0a872ff4c2f3332763dae40fd4e9be0c5d3184bd63d97",
+    "finalUrl": "https://findahealthcenter.hrsa.gov/",
+    "kind": "html",
+    "file": "findahealthcenter-hrsa-gov-2bcdd622.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://nces.ed.gov/ccd/schoolsearch/": {
+    "sha256": "348d57f8045888f46fd0a872ff4c2f3332763dae40fd4e9be0c5d3184bd63d97",
+    "finalUrl": "https://nces.ed.gov/ccd/schoolsearch/",
+    "kind": "html",
+    "file": "nces-ed-gov-ccd-schoolsearch-d73c07a0.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://reportfraud.ftc.gov/": {
+    "sha256": "348d57f8045888f46fd0a872ff4c2f3332763dae40fd4e9be0c5d3184bd63d97",
+    "finalUrl": "https://reportfraud.ftc.gov/",
+    "kind": "html",
+    "file": "reportfraud-ftc-gov-5ce635da.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.211.org/": {
+    "sha256": "b8831f7d37663f9c5040ac5c97eda84cbcc1fef3d939cd9e72166069453f0939",
+    "finalUrl": "https://211.org/",
+    "kind": "html",
+    "file": "211-org-f7110f9b.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.911.gov/calling-911/": {
+    "sha256": "dd07dc40614a25e0267770ee2b2378580b67e295a0d7424cc18d4200bded4449",
+    "finalUrl": "https://www.911.gov/calling-911/",
+    "kind": "html",
+    "file": "911-gov-calling-911-c49686e9.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.consumerfinance.gov/consumer-tools/": {
+    "sha256": "89c73a4d312d634ca1edaf2ccf2e48e6dd0b273ba6edb4d47959ec632c638687",
+    "finalUrl": "https://www.consumerfinance.gov/consumer-tools/",
+    "kind": "html",
+    "file": "consumerfinance-gov-consumer-tools-52c35852.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.consumerfinance.gov/find-a-housing-counselor/": {
+    "sha256": "f32c39882dd560cbc9d7ec48926c92846c11c87104b708775b6e9d42ddeba1f4",
+    "finalUrl": "https://www.consumerfinance.gov/find-a-housing-counselor/",
+    "kind": "html",
+    "file": "consumerfinance-gov-find-a-housing-counselor-e2444eb1.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.dol.gov/agencies/whd/minimum-wage": {
+    "sha256": "6a7eaa104114f61f1dd83a02826a03e392a6830f56c74dd3dea8620f538edb7c",
+    "finalUrl": "https://www.dol.gov/agencies/whd/minimum-wage",
+    "kind": "html",
+    "file": "dol-gov-agencies-whd-minimum-wage-4c054bf0.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.fns.usda.gov/snap/recipient/eligibility/non-citizen": {
+    "sha256": "a2f78a4bed7e54beda341110bb631939d89075c4ab653f468e5f587abb013cb3",
+    "finalUrl": "https://www.fna.usda.gov/snap/recipient/eligibility/non-citizen",
+    "kind": "html",
+    "file": "fns-usda-gov-snap-recipient-eligibility-non-citizen-3506fb53.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.fns.usda.gov/wic": {
+    "sha256": "ed83ed16d770fab40bb329a789231f87da7be7a6cf75acfd0d5b8f7672f823af",
+    "finalUrl": "https://www.fna.usda.gov/wic",
+    "kind": "html",
+    "file": "fns-usda-gov-wic-1c5ba95a.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.healthcare.gov/immigrants/coverage/": {
+    "sha256": "6b0fe5dd88a7eb09444b1e225dac462f8f72b90c67bfce7a6e7501ae7c563513",
+    "finalUrl": "https://www.healthcare.gov/immigrants/coverage/",
+    "kind": "html",
+    "file": "healthcare-gov-immigrants-coverage-78c6267e.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.hhs.gov/civil-rights/for-individuals/special-topics/limited-english-proficiency/index.html": {
+    "sha256": "284510a09c81b84d1085bd2748ca42228f9bc270a810eb0732f9b1848bf58806",
+    "finalUrl": "https://www.hhs.gov/civil-rights/for-individuals/special-topics/limited-english-proficiency/index.html",
+    "kind": "html",
+    "file": "hhs-gov-civil-rights-for-individuals-special-topics-limited-english-proficiency--6edaa570.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.hud.gov/fairhousing": {
+    "sha256": "34e9af18d1e3acf2a7da6bf7edb0c5aa2786c2edc4d72eb47a39cde80c7903d5",
+    "finalUrl": "https://www.hud.gov/fairhousing",
+    "kind": "html",
+    "file": "hud-gov-fairhousing-bb31eb19.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers": {
+    "sha256": "b095f0ec83f30190cb1c62ffdda038bc8b2408908d45cde257b11d2ffe90a1d3",
+    "finalUrl": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers",
+    "kind": "html",
+    "file": "irs-gov-individuals-free-tax-return-preparation-for-qualifying-taxpayers-644b3222.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.justice.gov/crt/limited-english-proficiency": {
+    "sha256": "68b4f281614e28bc648c342b8abba021e92bf402029e4a5f1c6035815bff0963",
+    "finalUrl": "https://www.justice.gov/crt/limited-english-proficiency",
+    "kind": "html",
+    "file": "justice-gov-crt-limited-english-proficiency-d51ae959.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.kff.org/immigrant-health/refugees-and-asylees-recent-changes-in-access-to-health-coverage-and-other-assistance/": {
+    "sha256": "bbbd4bb46721b29cce14c0eaa473eb14f26422828774efe3990d0673412d1302",
+    "finalUrl": "https://www.kff.org/immigrant-health/refugees-and-asylees-recent-changes-in-access-to-health-coverage-and-other-assistance/",
+    "kind": "html",
+    "file": "kff-org-immigrant-health-refugees-and-asylees-recent-changes-in-access-to-health-96ba265c.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.nld.org/": {
+    "sha256": "a6418d6a8a026a473875077d5f2e5c7466a5f7c75281ce5df5a91adaf842269a",
+    "finalUrl": "https://www.nld.org/",
+    "kind": "html",
+    "file": "nld-org-03112d1a.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.ssa.gov/number-card": {
+    "sha256": "31cf6edf6bb0769d95628a855ec680c7c56a828e098eb58b11c03778ead84acd",
+    "finalUrl": "https://www.ssa.gov/number-card",
+    "kind": "html",
+    "file": "ssa-gov-number-card-744a680d.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.ssa.gov/pubs/EN-05-10096.pdf": {
+    "sha256": "fd59bcb5a157758ca31527164867a6b12dfb415f9fa9f46ebaeda71198222a0a",
+    "finalUrl": "https://www.ssa.gov/pubs/EN-05-10096.pdf",
+    "kind": "pdf",
+    "file": "ssa-gov-pubs-EN-05-10096-pdf-7e0847be.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.usa.gov/state-motor-vehicle-services": {
+    "sha256": "b1ea396cb0367d5be58be9649962cd986d21bd31cd774cf2e35c710cce9f1ed9",
+    "finalUrl": "https://www.usa.gov/state-motor-vehicle-services",
+    "kind": "html",
+    "file": "usa-gov-state-motor-vehicle-services-0c59d5c0.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.uscis.gov/addresschange": {
+    "sha256": "21dff6fb98e87b334296b864351bc272ccf4c1ce3f8177657a1d4508cbd074db",
+    "finalUrl": "https://www.uscis.gov/addresschange",
+    "kind": "html",
+    "file": "uscis-gov-addresschange-d7a81576.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.uscis.gov/green-card/green-card-eligibility/green-card-for-refugees": {
+    "sha256": "37a2f90575423b5b1fc7c9b0f7390a0c1e2789978cfaba2878674ffb64730ed4",
+    "finalUrl": "https://www.uscis.gov/green-card/green-card-eligibility/green-card-for-refugees",
+    "kind": "html",
+    "file": "uscis-gov-green-card-green-card-eligibility-green-card-for-refugees-a6121335.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.uscis.gov/humanitarian/refugees-and-asylum/refugees/questions-and-answers-refugees": {
+    "sha256": "79f9399a2aca4f5196b0aa4588a478972ede79e253440544b4c495438500e1bc",
+    "finalUrl": "https://www.uscis.gov/humanitarian/refugees-and-asylum/refugees/questions-and-answers-refugees",
+    "kind": "html",
+    "file": "uscis-gov-humanitarian-refugees-and-asylum-refugees-questions-and-answers-refuge-40f908fb.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.uscis.gov/i-765": {
+    "sha256": "8735ca903df3d967aad930b078eef91fee55486cfbb0379efeb256cdd13da9ed",
+    "finalUrl": "https://www.uscis.gov/i-765",
+    "kind": "html",
+    "file": "uscis-gov-i-765-e9c0da03.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/common-scams": {
+    "sha256": "3ed375abbbf1cadcb341a5a3b23885d72776c4cd438556cae3edeb353e400fe2",
+    "finalUrl": "https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/common-scams",
+    "kind": "html",
+    "file": "uscis-gov-scams-fraud-and-misconduct-avoid-scams-common-scams-741d3910.txt",
+    "savedAt": "2026-12-15"
+  },
+  "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf": {
+    "sha256": "2eb596afbce79aea2150135c8fb382f0290a2f9633c497e94d05e9f3336d5ed2",
+    "finalUrl": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
+    "kind": "pdf",
+    "file": "usda-gov-sites-default-files-guidance-documents-fns-snap-obbb-alien-eligibility--148a1709.txt",
+    "savedAt": "2026-12-15"
+  }
+}

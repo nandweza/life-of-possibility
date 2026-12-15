@@ -109,6 +109,8 @@
 .sentence { font-size: clamp(22px, 5.6vw, 29px); font-weight: 700; line-height: 1.35; text-wrap: balance; }
 .sentence small { color: var(--accent); font-weight: 700; }
 .small-note { font-size: 15px; color: var(--muted); }
+.checked-note { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+.checked-note svg { width: 16px; height: 16px; color: var(--green-dark); }
 .ask-row { display: flex; align-items: center; gap: 16px; text-align: start; }
 .ask-row .person { width: 110px; flex: none; }
 .feedback { min-height: 30px; font-size: 22px; font-weight: 700; color: #b3261e; }

@@ -6,6 +6,14 @@ import { Art, Person, Scene } from "./art.jsx";
 import Shell, { CallButton, Listen, Tick } from "./Shell.jsx";
 import { journeyLanguages, showEnglishFor } from "./lang/index.js";
 import { getStop } from "./stops.js";
+import ruleSources from "./sources.json";
+
+// "2026-12-01" in the reader's language, or as written when the phone has no
+// date names for that language.
+function showDate(iso, lang) {
+  if (!Intl.DateTimeFormat.supportedLocalesOf([lang]).length) return iso;
+  return new Intl.DateTimeFormat(lang, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+}
 
 // English under draft translations, with its own speaker button.
 function EnglishHelp({ text }) {
@@ -29,7 +37,7 @@ export default function LearnPage() {
 // Screens 0-3: one picture and one sentence. Screen 4: a picture question.
 // Screen 5: one real-life step.
 function Lesson({ stop }) {
-  const { j, journey, setJourney } = useAppState();
+  const { j, journey, setJourney, language } = useAppState();
   const navigate = useNavigate();
   const [screen, setScreen] = useState(0);
   const [answer, setAnswer] = useState(null);
@@ -91,6 +99,11 @@ function Lesson({ stop }) {
               </a>
               {stop.guide && <Link className="text-link" to={`/guides/${stop.guide}`}>{j.ui.more}</Link>}
             </div>
+            {ruleSources[stop.id] && (
+              <p className="checked-note">
+                <Icon name="check" /> {j.ui.checked} <time dateTime={ruleSources[stop.id].checked}>{showDate(ruleSources[stop.id].checked, language)}</time>
+              </p>
+            )}
             <div className="wizard-bar">
               <button className="big-button" onClick={() => {
                 setJourney({ done: [...new Set([...done, stop.id])] });

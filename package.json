@@ -11,6 +11,7 @@
     "dev": "vite",
     "validate": "node scripts/validate-content.mjs",
     "import-voice": "node scripts/import-voice.mjs",
+    "rule-watch": "node scripts/rule-watch.mjs",
     "build": "node scripts/validate-content.mjs && vite build && node scripts/write-legacy-redirects.mjs",
     "preview": "vite preview"
   },

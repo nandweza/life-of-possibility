@@ -1,0 +1,75 @@
+{
+  "emergency": {
+    "checked": "2026-12-01",
+    "sources": [
+      { "url": "https://www.911.gov/calling-911/", "facts": "Call 911; say your language and wait for an interpreter; say where you are." },
+      { "url": "https://988lifeline.org/", "facts": "Call 988 when very sad or wanting to die." }
+    ]
+  },
+  "papers": {
+    "checked": "2026-12-01",
+    "sources": [
+      { "url": "https://www.uscis.gov/addresschange", "facts": "Tell USCIS within 10 days after moving." },
+      { "url": "https://www.uscis.gov/green-card/green-card-eligibility/green-card-for-refugees", "facts": "Refugees ask about a green card after 1 year." },
+      { "url": "https://www.uscis.gov/humanitarian/refugees-and-asylum/refugees/questions-and-answers-refugees", "facts": "Address change and green card timing for refugees." },
+      { "url": "https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/common-scams", "facts": "A notario is not a lawyer; use a lawyer or accredited representative." }
+    ]
+  },
+  "ssn": {
+    "checked": "2026-12-01",
+    "sources": [
+      { "url": "https://www.ssa.gov/pubs/EN-05-10096.pdf", "facts": "The card is free; bring original papers; generally for people allowed to work." }
+    ]
+  },
+  "home": {
+    "checked": "2026-12-01",
+    "sources": [
+      { "url": "https://www.hud.gov/fairhousing", "facts": "Refusing a renter for color, religion, or national origin is against the law." }
+    ]
+  },
+  "food": {
+    "checked": "2026-12-01",
+    "sources": [
+      { "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf", "facts": "SNAP depends on immigration status; the rules changed." },
+      { "url": "https://www.fns.usda.gov/snap/recipient/eligibility/non-citizen", "facts": "SNAP rules for non-citizens." },
+      { "url": "https://www.fns.usda.gov/wic", "facts": "WIC for pregnant people and small children." }
+    ]
+  },
+  "health": {
+    "checked": "2026-12-01",
+    "sources": [
+      { "url": "https://www.healthcare.gov/immigrants/coverage/", "facts": "Insurance rules for immigrants changed in 2026." },
+      { "url": "https://www.kff.org/immigrant-health/refugees-and-asylees-recent-changes-in-access-to-health-coverage-and-other-assistance/", "facts": "Medicaid eligibility for noncitizens narrowed October 1, 2026." },
+      { "url": "https://www.hhs.gov/civil-rights/for-individuals/special-topics/limited-english-proficiency/index.html", "facts": "Free interpreters at clinics and hospitals." }
+    ]
+  },
+  "school": {
+    "checked": "2026-12-01",
+    "sources": [
+      { "url": "https://www.justice.gov/crt/limited-english-proficiency", "facts": "Free interpreters for parents." }
+    ]
+  },
+  "english": { "checked": "2026-12-01", "sources": [] },
+  "work": {
+    "checked": "2026-12-01",
+    "sources": [
+      { "url": "https://www.uscis.gov/i-765", "facts": "Work permit (EAD) rules; automatic extension ended." },
+      { "url": "https://www.dol.gov/agencies/whd/minimum-wage", "facts": "You must be paid for the hours you work." }
+    ]
+  },
+  "money": {
+    "checked": "2026-12-01",
+    "sources": [
+      { "url": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers", "facts": "Free tax help exists." }
+    ]
+  },
+  "travel": { "checked": "2026-12-01", "sources": [] },
+  "scams": {
+    "checked": "2026-12-01",
+    "sources": [
+      { "url": "https://consumer.ftc.gov/scams", "facts": "Government impersonators; gift card payment is always a scam." }
+    ]
+  },
+  "feelings": { "checked": "2026-12-01", "sources": [] },
+  "future": { "checked": "2026-12-01", "sources": [] }
+}

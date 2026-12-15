@@ -128,6 +128,22 @@ for (const [lang, clips] of Object.entries(voiceIndex)) {
 const unchecked = resources.filter((r) => !r.checked).length;
 if (unchecked) warnings.push(`${unchecked} of ${resources.length} resource links not yet checked by an editor`);
 
+// Rule watch: every lesson says which official pages its facts come from and
+// when a person last checked them (see scripts/rule-watch.mjs).
+const ruleSources = JSON.parse(readFileSync(new URL("../src/journey/sources.json", import.meta.url), "utf8"));
+for (const id of stopIds) {
+  const entry = ruleSources[id];
+  if (!entry) { errors.push(`sources.json: no entry for lesson "${id}"`); continue; }
+  const checked = Date.parse(entry.checked);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.checked ?? "") || Number.isNaN(checked)) errors.push(`sources.json ${id}: "checked" must be a date like 2026-12-01`);
+  else if (Date.now() - checked > 180 * 86400000) warnings.push(`lesson "${id}" facts last checked ${entry.checked}; recheck them`);
+  for (const source of entry.sources ?? []) {
+    if (!/^https:\/\//.test(source.url ?? "")) errors.push(`sources.json ${id}: source URL must start with https://`);
+    if (!source.facts) errors.push(`sources.json ${id}: say which facts ${source.url} supports`);
+  }
+}
+for (const id of Object.keys(ruleSources)) if (!stopIds.includes(id)) errors.push(`sources.json: unknown lesson "${id}"`);
+
 for (const warning of warnings) console.warn(`warning: ${warning}`);
 if (errors.length) {
   for (const error of errors) console.error(`error: ${error}`);

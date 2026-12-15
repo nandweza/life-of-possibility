@@ -26,7 +26,7 @@ Compiled from web search summaries and official pages. Not legal advice, and not
 - **Health centers, Head Start:** 2025 limits were struck down in September 2026; appeal status and adult education scope not confirmed. [Stanford Law](https://law.stanford.edu/2026/10/15/federal-judge-blocks-rule-limiting-immigrant-access-to-head-start-and-health-clinics/)
 - **Selective Service:** immigrant men 18-25 generally must register; automatic registration expected from December 2026. Not yet in the lessons. [SSS](https://www.sss.gov/register/who-needs-to-register/)
 
-Because of this, lessons never say who qualifies. They say who to ask.
+Because of this, lessons never say who qualifies. They say who to ask. The official pages behind these facts are watched weekly; see [RULE-WATCH.md](RULE-WATCH.md).
 
 ## Before public launch
 

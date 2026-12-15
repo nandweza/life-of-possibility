@@ -45,6 +45,8 @@ Why it is designed this way: [docs/RESEARCH.md](docs/RESEARCH.md).
 
 Community members can record the lessons in their own voice at `#/record`; see [docs/VOICE.md](docs/VOICE.md).
 
+Every Monday, [rule watch](docs/RULE-WATCH.md) checks the official pages behind each lesson and opens an issue when one changes, so a person can recheck the facts. Run it yourself with `npm run rule-watch`.
+
 ## Project structure
 
 - `src/content/guides.js` — guided pathways (steps, “Before you begin” details, sources, review status). Editors change content here, not in components.

@@ -1,0 +1,49 @@
+name: Rule watch
+
+# Once a week, check whether the official pages behind the lessons changed.
+# If something needs a person, open (or update) one issue labeled "rule-watch".
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Mondays 14:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: rule-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check official pages
+        id: watch
+        run: node scripts/rule-watch.mjs --report rule-watch-report.md
+      - name: Show report
+        run: cat rule-watch-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update the issue
+        if: steps.watch.outputs.attention == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create rule-watch --color FBCA04 --description "An official page behind a lesson changed" 2>/dev/null || true
+          number=$(gh issue list --label rule-watch --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -z "$number" ]; then
+            gh issue create --title "Rule watch: official pages changed" --label rule-watch --body-file rule-watch-report.md
+          else
+            gh issue view "$number" --json body --jq .body > previous.md
+            # The first line has the date; compare the rest so a rerun with the same findings stays quiet.
+            if ! diff -qBw <(tail -n +2 previous.md) <(tail -n +2 rule-watch-report.md) > /dev/null; then
+              gh issue edit "$number" --body-file rule-watch-report.md
+              gh issue comment "$number" --body "Rule watch found something new on $(date -u +%F). The report above is updated."
+            fi
+          fi
